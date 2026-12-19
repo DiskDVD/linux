@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Initial mainline device-tree port for ASUS ZenFone Max M2 (X01AD).
+ *
+ * The vendor tree identifies this board as SDM632 / qcom,sdm450.
+ * This is a conservative SoC/PMIC baseline only. Board peripherals,
+ * display, touch, sensors and power sequencing are intentionally not
+ * enabled until their bindings and wiring are validated against the
+ * X01AD live DT and schematics.
+ */
+
+/dts-v1/;
+
+#include "pm8953.dtsi"
+#include "pmi632.dtsi"
+#include "sdm632.dtsi"
+
+/ {
+	model = "ASUS ZenFone Max M2 (X01AD)";
+	compatible = "asus,x01ad", "qcom,sdm450", "qcom,msm8953";
+
+	qcom,pmic-id = <0x010016 0x25 0x0 0x0>;
+	qcom,pmic-name = "PMI632";
+
+	chassis-type = "handset";
+
+	aliases {
+		mmc0 = &sdhc_1;
+		mmc1 = &sdhc_2;
+	};
+};
