@@ -28,6 +28,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: x01ad-linux-6.19-initial
+          include-hidden-files: true
           path: |
             arch/arm64/boot/Image
             arch/arm64/boot/dts/qcom/sdm632-asus-x01ad.dtb
