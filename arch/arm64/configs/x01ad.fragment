@@ -1,0 +1,16 @@
+# Initial X01AD Linux 6.19 feature fragment.
+# Merge with the ARM64/QCOM defconfig using scripts/kconfig/merge_config.sh.
+# Keep this conservative until the device tree and Android boot path are tested.
+
+CONFIG_ARCH_QCOM=y
+
+# Android userspace interfaces
+CONFIG_ANDROID_BINDER_IPC=y
+CONFIG_ANDROID_BINDERFS=y
+
+# Memory compression for the 4 GiB device
+CONFIG_ZRAM=y
+CONFIG_ZRAM_DEF_COMP_LZ4=y
+
+# Wine/Proton NT synchronization (userspace must also support NTSYNC)
+CONFIG_NTSYNC=y
